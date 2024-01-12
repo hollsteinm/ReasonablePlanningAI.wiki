@@ -1,0 +1,28 @@
+The core structures of RPAI are several classes defined in the framework. These classes are `URpaiState`, `URpaiGoalBase`, `URpaiActionBase`, `URpaiReasoner`, and `URpaiPlanner`. Respectively these are known as a **State**, **Goal**, **Action**, **Planner**, and **Reasoner **The classes are well documented in source code and in the code documentation; however, we will cover descriptions of each.
+
+## State
+
+State is the glue between the game world and the Reasonable Planning AI reasoners and planners. It is a data centric object focused on copying information from the game world to support reasoning and planning. It is similar in functionality and purpose as a Blackboard.
+A State object defines an interface for interacting with various named data types. This allows the usage and creation of different types of states. This allows designers and developers to create different AI with different information. It also enables the usage of different Reasoners and Planners with different states so long as the data elements align. It also allows the usage of different Goals and Actions with different States to make the system more flexible.
+
+## Goal
+
+A Goal is used to determine the utility of some abstract overarching thing to accomplish. A good goal is broad in concept, but identifiable in definition. An example of a good goal is “Satiate” or “Fight”. A good goal can be accomplished by many means. Using the previous example, “Satiate” could be accomplished by actions of gathering either food or water and either eating - which involves more actions - or drinking.
+
+Goals have two primary heuristics used to determine the value of pursuing a goal. The first is the weight. This is a dynamic value that changes based on a given State. The second is the Category. This is typically a static value used to prioritize over lesser goals despite the weight of those lesser goals indicating more value in pursuing. An example of a Goal that ought to have a higher priority category over others is “Death”, indicating a termination Goal of the agent.
+
+A goal also exposes functionality to determine a distance heuristic to indicate how far a given state is from the desired state of a goal.
+
+## Action
+
+An Action is used to determine the utility of some specific action. An Action exposes methods to determine how expensive it is to perform based on a given state, and a guard to determine if the action is applicable to a given state. Finally, it provides a method of modifying a given state to determine the future state if this action is performed.
+
+An action should represent a granular task a pawn can perform. It should be as granular as playing an animation or performing a game specific task - such as eating following our current examples. An action also has functionality exposed to command a pawn to perform specific functionality during gameplay.
+
+The action has functions for determining planning heuristics as well as game execution code. This makes an action the bridge from the logical components of RPAI - which execute outside of the context of the game world - and the game world your pawns exist within.
+
+## Reasoner
+
+A Reasoner accepts a set of goals that are possible and the current state. Given the set of goals, the reasoner will use a combination of the calculated weight and category to determine the value of each goal. The value of a goal is used to determine, based on the current state, the most important goal to pursue. Once determined, a single goal is output to indicate the most valuable goal to pursue.
+
+## Planner
