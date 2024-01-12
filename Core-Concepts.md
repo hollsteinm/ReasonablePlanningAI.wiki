@@ -1,4 +1,4 @@
-The core structures of RPAI are several classes defined in the framework. These classes are `URpaiState`, `URpaiGoalBase`, `URpaiActionBase`, `URpaiReasoner`, and `URpaiPlanner`. Respectively these are known as a **State**, **Goal**, **Action**, **Planner**, and **Reasoner **The classes are well documented in source code and in the code documentation; however, we will cover descriptions of each.
+The core structures of RPAI are several classes defined in the framework. These classes are `URpaiState`, `URpaiGoalBase`, `URpaiActionBase`, `URpaiReasoner`, and `URpaiPlanner`. Respectively these are known as a **State**, **Goal**, **Action**, **Planner**, and **Reasoner** The classes are well documented in source code and in the code documentation; however, we will cover descriptions of each.
 
 ## State
 
