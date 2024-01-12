@@ -2,5 +2,5 @@
 * [Home][home]
 * [Technical documentation][documentation]
 
-[home]: https://github.com/myproject/wiki/Home
-[documentation]: https://github.com/myproject/wiki/Documentation
+[home]: https://github.com/hollsteinm/reasonableplanningai/wiki/Home
+[documentation]: https://github.com/hollsteinm/reasonableplanningai/wiki/Documentation
