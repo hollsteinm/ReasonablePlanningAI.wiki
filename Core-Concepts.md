@@ -45,6 +45,19 @@ A Reasoner accepts a set of goals that are possible and the current state. Given
 
 ## Planner
 
+```mermaid
+journey
+    title Sample Actions from Target Goal
+    section Earn Money Goal
+      Grab Axe Action: 1: Lumberjack
+      Walk to Nearest Tree Action: 2: Lumberjack
+      Chop Tree Action: 3: Lumberjack
+      Split Log Action: 4: Lumberjack
+      Pick up Wood Action: 5: Lumberjack
+      Walk to Market Action: 6: Lumberjack
+      Sell Wood Action: 7: Lumberjack 
+```
+
 A Planner accepts a single goal and a set of possible distinct actions that can occur for a given agent, and the current state of the pawn. With this information the planner will output a list of actions to execute in sequence to accomplish - or nearly accomplish - the given goal. A planner is what ultimately produces outcomes that will impact the game world by giving a pawn a set of actions to complete.
 
 # Conclusion
