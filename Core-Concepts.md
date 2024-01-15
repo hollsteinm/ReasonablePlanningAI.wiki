@@ -11,9 +11,11 @@ erDiagram
     Action ||--|| State : "projects future"
     Reasoner ||--o{ Goal : "scores value"
     Reasoner ||--|| State : "uses"
+    Reasoner ||--o{ Goal : "outputs"
     Planner ||--o{ Action : "sequences work"
     Planner ||--|| State : "starts from"
-    Planner ||--|| State : "targets future"
+    Planner ||--|| Goal : "targets"
+    Planner ||--o{ Action : "outputs"
 ```
 
 ## State
