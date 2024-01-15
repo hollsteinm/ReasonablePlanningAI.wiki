@@ -1,1 +1,1 @@
-Copyright Martin Hollstein. All rights reservied.
+Copyright Martin Hollstein. All rights reserved.
