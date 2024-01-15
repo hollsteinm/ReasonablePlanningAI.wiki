@@ -1,4 +1,20 @@
-The core structures of RPAI are several classes defined in the framework. These classes are `URpaiState`, `URpaiGoalBase`, `URpaiActionBase`, `URpaiReasoner`, and `URpaiPlanner`. Respectively these are known as a **State**, **Goal**, **Action**, **Planner**, and **Reasoner** The classes are well documented in source code and in the code documentation; however, we will cover descriptions of each.
+The core structures of RPAI are several classes defined in the framework. These classes are `URpaiState`, `URpaiGoalBase`, `URpaiActionBase`, `URpaiReasoner`, and `URpaiPlanner`. Respectively these are known as a **State**, **Goal**, **Action**, **Planner**, and **Reasoner** The classes are well documented in source code and in the code documentation; however, we will cover descriptions of each. Below is an overview describing how each concept interacts.
+
+```mermaid
+---
+title: Reasonable Planning AI Relationships
+---
+erDiagram
+    Goal ||--|| State : "value to pursue"
+    Goal ||--|| State : "distance from point"
+    Action ||--|| State : "estimates work"
+    Action ||--|| State : "projects future"
+    Reasoner ||--o{ Goal : "scores value"
+    Reasoner ||--|| State : "uses"
+    Planner ||--o{ Action : "sequences work"
+    Planner ||--|| State : "starts from"
+    Planner ||--|| State : "targets future"
+```
 
 ## State
 
@@ -26,3 +42,9 @@ The action has functions for determining planning heuristics as well as game exe
 A Reasoner accepts a set of goals that are possible and the current state. Given the set of goals, the reasoner will use a combination of the calculated weight and category to determine the value of each goal. The value of a goal is used to determine, based on the current state, the most important goal to pursue. Once determined, a single goal is output to indicate the most valuable goal to pursue.
 
 ## Planner
+
+A Planner accepts a single goal and a set of possible distinct actions that can occur for a given agent, and the current state of the pawn. With this information the planner will output a list of actions to execute in sequence to accomplish - or nearly accomplish - the given goal. A planner is what ultimately produces outcomes that will impact the game world by giving a pawn a set of actions to complete.
+
+# Conclusion
+
+Armed with this knowledge you have the basic foundational understanding of Reasonable Planning AI (RPAI).
