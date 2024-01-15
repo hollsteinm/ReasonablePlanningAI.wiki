@@ -47,7 +47,7 @@ A Reasoner accepts a set of goals that are possible and the current state. Given
 
 A Planner accepts a single goal and a set of possible distinct actions that can occur for a given agent, and the current state of the pawn. With this information the planner will output a list of actions to execute in sequence to accomplish - or nearly accomplish - the given goal. A planner is what ultimately produces outcomes that will impact the game world by giving a pawn a set of actions to complete.
 
-Below is an example of a given goal with a given plan for two seperate pawns. It showcases how plans are not always the same based on the given state.
+Below is an example of a given goal with a given plan for two separate pawns. It showcases how plans are not always the same based on the given state.
 
 ```mermaid
 journey
