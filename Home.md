@@ -8,7 +8,7 @@ RPAI blends popular AI systems to build reasonable agents with the ability to pl
 
 ## Sounds Great! How Do I Start Building?
 
-To get started with Reasonable Planning AI, there are several lessons to learn. The lessons are as follows: the core structures of RPAI, the RPAI Brain Component, and the Composer framework for RPAI.
+To get started with Reasonable Planning AI, there are several lessons to learn. All of this can be found in the [Documentation](https://github.com/hollsteinm/reasonableplanningai/wiki/Documentation)
 
 
 
