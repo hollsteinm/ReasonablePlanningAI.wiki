@@ -19,19 +19,39 @@ flowchart TD
     Paused --> Tick
     Tick[[Tick Component]] --> IsPaused
     Skip --> Tick
-    IsPaused{Is Logic Paused?} -- Yes --> Skip(Skip One Tick)
+    IsPaused{Paused?} -- Yes --> Skip(Skip One Tick)
     IsPaused -- No --> ReasonGoal
     ReasonGoal[[Reason Next Goal]] --> HasNextGoal
-    HasNextGoal{New Goal Determined?} -- Yes --> PlanGoalActions
+    HasNextGoal{New Goal?} -- Yes --> PlanGoalActions
     HasNextGoal -- No --> Skip
     PlanGoalActions[[Plan Action Set for Goal]] --> HasPlan
-    HasPlan{Planner output at least one Action?} -- Yes --> ExecuteNextAction
+    HasPlan{Any Actions?} -- Yes --> ExecuteNextAction
     HasPlan -- No --> Skip
-    ExecuteAction(Tick Current Action) --> AwaitEvent
-    AwaitEvent(On Action Event) --> Cancel{Cancelled?}
-    AwaitEvent --> Complete{Completed?}
+    ExecuteAction --> Cancel(On Cancel)
+    ExecuteAction --> Complete(On Complete)
+    ExecuteAction(Tick Current Action) -- Not Paused --> ExecuteAction
+    Cancel --> CancelRemaining{Cancel All?}
+    CancelRemaining -- No --> ExecuteNextAction{Pop Action?}
+    CancelRemaining -- Yes --> ReasonGoal
+    Complete --> ExecuteNextAction
+    ExecuteNextAction -- No --> Tick
+    ExecuteNextAction -- Yes --> ExecuteAction
     EndPlay[[End Play]] --> StopLogic[[Stop Logic]]
     StopLogic --> Paused
 ```
 
 ## Behavior Tree Tasks
+
+RPAI is also adapted to work with your existing Behavior trees. This is accomplished through inline definitions of a Reasoner, Planner, Goals, and Actions in two separate task nodes. The two nodes are pictured below:
+
+> TODO: Add Pictures
+
+The two nodes are [Determine Next Goal](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/BTTask/RpaiBTTask_DetermineNextGoal.h) and [Execute Planned Goal](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/BTTask/RpaiBTTask_ExecutePlannedGoal.h).
+
+### Determine Next Goal
+
+This node accepts for configuration a Reasoner and a set of Goals. All are inline defined in the details panel. This node will return success if it outputs a Goal to the given blackboard key. Otherwise it will return failure and your Behavior Tree will move onto the next (right) node.
+
+### Execute Planned Goal
+
+This node accepts for configuration a Planner and a set of Actions. All are inline defined in the details panel. This node will return success if it completes all planned actions. If it is unable to produce a plan or an action is cancelled that ends all other actions it will move onto the next (right) node.
