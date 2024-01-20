@@ -1,4 +1,6 @@
-Reasonable Planning AI has two modes of Runtime execution. These modes are RPAI native and Behavior Trees. Each of these modes may be present within the same project. The decisions of which system to choose should be determined by the AI designers of the project. Each mode is independent of the other. An agent **cannot** use both systems at the same time without effort invested in supporting two `UBrainComponent` components on a single `APawn`.
+Reasonable Planning AI has two modes of Runtime execution. These modes are RPAI Native and Behavior Trees. Each of these modes may be present within the same project. The decisions of which system to choose should be determined by the AI designers of the project. Each mode is independent of the other. An agent **cannot** use both systems at the same time without effort invested in supporting two `UBrainComponent` components on a single `APawn`.
+
+# RPAI Native
 
 ## RPAI Brain Component
 
@@ -40,6 +42,10 @@ flowchart TD
     StopLogic --> Paused
 ```
 
+# Behavior Tree
+
+Aside from RPAI Native execution, RPAI supports execution within a Behavior Tree. This is accomplished through two separate tasks defined in the plugin and an adapter component assigned to an `AIController`.
+
 ## Behavior Tree Tasks
 
 RPAI is also adapted to work with your existing Behavior trees. This is accomplished through inline definitions of a Reasoner, Planner, Goals, and Actions in two separate task nodes. The two nodes are pictured below:
@@ -55,3 +61,7 @@ This node accepts for configuration a Reasoner and a set of Goals. All are inlin
 ### Execute Planned Goal
 
 This node accepts for configuration a Planner and a set of Actions. All are inline defined in the details panel. This node will return success if it completes all planned actions. If it is unable to produce a plan or an action is cancelled that ends all other actions it will move onto the next (right) node.
+
+## RPAI State Blackboard Component
+
+For a successful execution of the two tasks outlined above, an `AIController` **must** have a [`URpaiStateBlackboardComponent`](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/BTTask/RpaiStateBlackboardComponent.h) assigned.
