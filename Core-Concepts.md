@@ -64,4 +64,4 @@ journey
 
 # Conclusion
 
-Armed with this knowledge you have the basic foundational understanding of Reasonable Planning AI (RPAI).
+Armed with this knowledge you have the basic foundational understanding of Reasonable Planning AI (RPAI). Continue onto the next section to learn about the workings of the RPAI [Runtime](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Runtime-Execution).
