@@ -1,3 +1,3 @@
 Welcome to the Reasonable Planning AI wiki! This is your one stop shop for all documentation!
 
-Get started with [Core Concepts](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Core-Concepts)
+Get started with [Core Concepts](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Core-Concepts). If you would like to know the internal flow of RPAI then take a look at [Runtime](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Runtime-Execution). There is also an overview section of the data driven configuration tool for RPAI called [Composer](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Composer)
