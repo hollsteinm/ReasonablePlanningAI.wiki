@@ -62,6 +62,10 @@ This node accepts for configuration a Reasoner and a set of Goals. All are inlin
 
 This node accepts for configuration a Planner and a set of Actions. All are inline defined in the details panel. This node will return success if it completes all planned actions. If it is unable to produce a plan or an action is cancelled that ends all other actions it will move onto the next (right) node.
 
-## RPAI State Blackboard Component
+## State Blackboard Component
 
-For a successful execution of the two tasks outlined above, an `AIController` **must** have a [`URpaiStateBlackboardComponent`](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/BTTask/RpaiStateBlackboardComponent.h) assigned.
+For a successful execution of the two tasks outlined above, an `AIController` **must** have a [`URpaiStateBlackboardComponent`](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/BTTask/RpaiStateBlackboardComponent.h) assigned. This component is used to configure which values to copy from the Behavior Tree Blackboard into the RPAI state object used for reasoning and planning. It supports copying all base types that Blackboard supports. It is therefore 100% compatible with your existing blackboard configurations.
+
+# Conclusion
+
+Now that you are aware of the two modes of execution - RPAI Native and Behavior Trees - learn more about a third component of RPAI. This third component is the data driven framework for building RPAI Behaviors called [*Composer*](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Composer)
