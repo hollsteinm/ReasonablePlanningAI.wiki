@@ -12,6 +12,11 @@ erDiagram
     Goal ||--|{ "Distance" : uses
     Goal ||--|{ "Weight" : uses
     Goal ||--|{ "State Query" : uses
+    Behavior ||--|{ Action : has many
+    Behavior ||--|{ Goal : has many
+    Behavior ||--|| Reasoner : has one
+    Behavior ||--|| Planner : has one
+    Behavior ||--|| State : defines one type
 ```
 
 # State Query
