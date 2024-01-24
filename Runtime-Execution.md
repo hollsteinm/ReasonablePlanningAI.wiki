@@ -2,6 +2,8 @@ Reasonable Planning AI has two modes of Runtime execution. These modes are RPAI 
 
 # RPAI Native
 
+This is the default reference mode of runtime execution within RPAI. It is completely abstracted from the AI Module while also offering full integration via AI Tasks. It can be added to any project at any time. All one does is add an RPAI Brain Component to an `AIController` or `APawn`. 
+
 ## RPAI Brain Component
 
 The RPAI native method of execution is accomplished via the [`URpaiBrainComponent`](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/Core/RpaiBrainComponent.h) component - hereby known as the RPAI Brain. The RPAI Brain is a child of the Unreal Engine [`UBrainComponent`](https://docs.unrealengine.com/5.3/en-US/API/Runtime/AIModule/UBrainComponent/) class. It hooks into the existing UE AI module and game framework via the `UBrainComponent::StartLogic(...)`, `UBrainComponent::StopLogic(...)`, and `UBrainComponent::PauseLogic(...)` virtual functions. The RPAI Brain is also compatible with the AI Task subsystem built into Unreal Engine. This enables a flexible point of integration with other AI systems such as Smart Objects and Environment Query System (EQS).
