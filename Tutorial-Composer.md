@@ -52,7 +52,27 @@ The next step of the project is to create and configure the RPAI Composer Behavi
 
 ## Create the Asset
 
-Open the Content Browser. Once open, right click to open the context menu to create a new asset. Select **Miscellaneous**, select **Data Asset**, in the menu select **RPAI Composer Behavior**
+<details>
+<summary>Open Source Edition</summary>
+<br/>
+Open the Content Browser. Once open, right click to open the context menu to create a new asset. Select <b>Miscellaneous</b>, then select <b>Data Asset</b>.
+<br/>
+<p align="center">
+  <img src="https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Images/03-Tutorial-SelectDataAsset.png" width="500"/>
+</p>
+<br/>
+In the menu select <b>RPAI Composer Behavior</b>
+<br/>
+<p align="center">
+  <img src="https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Images/04-Tutorial-SelectRpaiComposerBehavior.png" width="500"/>
+</p>
+</details>
+
+<details>
+<summary>Marketplace Edition</summary>
+<br/>
+Open the content Browser. Once open, right click the content browser to open the context menu for a new asset. Select <b>Reasonable Planning AI</b>, in the expanded menu select <b>RPAI Composer Behavior</b>
+</details>
 
 > *TIP* In the Data Asset picker, you can type in the search bar "RPAI" to find the asset quickly.
 
@@ -82,6 +102,14 @@ For the `Planner` select `Rpai Planner AStar`. By default there are two differen
 
 Leave all settings of the planner as the default settings.
 
+### Checkpoint - Configuration
+
+If you have followed the steps correctly, your setup should look similar to the image below.
+
+<p align="center">
+<img src="https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Images/05-Tutorial-StateReasonerPlannerConfiguration.png"/>
+</p>
+
 ### Configure Goals
 
 The goals are the abstract concepts of something the AI can accomplish.
@@ -92,12 +120,28 @@ For this tutorial we will configure two goals for the AI to choose between. Thes
 
 Add a new Goal to the Behavior in the Goals section. The logic behind determining how much effort is left to accomplish this goal is the distance to the nearest exercise location and a set value of strength.
 
+##### Distance
+
+The below configuration will determine the effort left to accomplish the given goal. Effort for the Exercise Goal is determined by the distance to an interaction and the difference between the minimum desired strength and current strength.
+
 - For `Distance Calculator` select `Rpai Distance Add All`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
   - Add a new `Sub Distances`
   - For the new distance, select `Rpai Distance State`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
     - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
     - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "NearestWorkout" and `Expected Value Type` to "Vector"
   - Add a new `Sub Distances`
+  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
+    - For `RHS`, set the value to 80.
+
+##### Weight
+
+The weight determines how valuable it is to accomplish a goal. It is not tied to the distance but may include attributes used by the distance algorithm. For this tutorial the value of the Exercise goal is determined by the gap between strength and the maximum for strength. The higher the gap, the more the value to pursue. Perhaps this is because if it reaches 0 the AI will wither and die!
+
+> **Think About This** We just noted that the further from having high strength acts as a motivator for an AI to pursue a goal. Why is that? We gave the example that death would be imminent if strength hit 0. Perhaps in a more complex configuration the motivation would be less dire - such as feeling more powerful or safe due to self-improvement. It is important to think of the high level abstract reasons a goal exists to remove goal saturation. In a more sophisticated environment, this goal would not be Exercise but rather self improvement. Then our weights, distances, and other attributes would be more complex. However, this would open up dynamism in the actions executed.
+
+- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select `Rpai Weight Distance Float`
   - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
     - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
     - For `RHS`, set the value to 100.
