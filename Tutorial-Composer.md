@@ -146,6 +146,23 @@ The weight determines how valuable it is to accomplish a goal. It is not tied to
     - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
     - For `RHS`, set the value to 100.
 
+##### Is Applicable
+
+The `Is Applicable` property is used to determine the possibility of a Goal. If it is impossible for a goal to be pursued based on the current game conditions - then this configuration detects such scenarios. 
+
+This goal is always applicable, so we will use a configuration that will always evaluate to true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+
+##### Is In Desired State Query
+
+The `Is In Desired State Query` property is used by heuristics to determine if a goal is finished based on the projected permutations of a plan's actions. This configuration must be fuzzy and allow for ranges of values or else it is too precise and unreachable. Simplicity is key.
+
+For the Exercise goal we will determine the goal is in a desired state when the `Strength` attribute is greater than or equal to the minimum value defined in the distance calculator: 80.
+
+- For `Is In Desired State Query` set the value to `State Query Compare To Float`
+  - For `Queried State`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
+  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
+  - For `Value To Compare`, set the value to 80
+
 #### The Rest Goal
 
 ### Configure Actions
