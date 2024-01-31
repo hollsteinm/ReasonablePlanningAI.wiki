@@ -53,7 +53,9 @@ A mutator is used to *temporarily* project the resulting state if a given Action
 
 >[Source](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/Composer/RpaiComposerActionTaskBase.h)
 
-The Action Task is the game world equivalent of a mutator. An action task does not take any part in planning nor reasoning. This is the actual code that gets executed within the game world. Within the default Action Tasks provided by RPAI Composer you will find 100% feature parity with Tasks provided by Behavior Trees. This means the capability to walk to locations, play animations, play sounds, and more is already built in for the developer. It is 100% data drive by the state object.
+The Action Task is the game world equivalent of a mutator. An action task does not take any part in planning nor reasoning. This is the actual code that gets executed within the game world. Within the default Action Tasks provided by RPAI Composer you will find 100% feature parity with Tasks provided by Behavior Trees. This means the capability to walk to locations, play animations, play sounds, and more is already built in for the developer. It is 100% data driven by the state object.
+
+This is __the__ primary class most developers will override to integrate their specific game code with RPAI. This is what executes specific actions in the game. In sophisticated projects utilizing [Gameplay Tasks](https://docs.unrealengine.com/5.3/en-US/BlueprintAPI/GameplayTasks/), the other integration point is extending the [RPAI Action Task Gameplay Task Base](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/Composer/ActionTasks/RpaiActionTask_GameplayTaskBase.h). This is by far the best approach to maintain the most decoupling.
 
 # Behavior
 
