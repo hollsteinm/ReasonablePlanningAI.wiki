@@ -17,14 +17,12 @@ title: State Properties
 classDiagram
    State --o ADemoWorkoutVolume : `GetActorLocation() -> NearestWorkout`
    State --o ADemoRestVolume : `GetActorLocation() -> NearestRest`
-   State --o ADemoAICharacter : `StartingEnergy -> GetCurrentEnergy()`
-   State --o ADemoAICharacter : `StartingStrength -> GetCurrentStrength()`
+   State --o ADemoAICharacter : `Energy -> GetCurrentEnergy()`
+   State --o ADemoAICharacter : `Strength -> GetCurrentStrength()`
    State --o ADemoAICharacter : `GetActorLocation() -> TargetLocation`
    class State {
       +float Energy
       +float Strength
-      +float StartingEnergy
-      +float StartingStrength
       +FVector CurrentLocation
       +FVector NearestWorkout
       +FVector NearestRest
@@ -150,7 +148,12 @@ The weight determines how valuable it is to accomplish a goal. It is not tied to
 
 The `Is Applicable` property is used to determine the possibility of a Goal. If it is impossible for a goal to be pursued based on the current game conditions - then this configuration detects such scenarios. 
 
-This goal is always applicable, so we will use a configuration that will always evaluate to true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+In our game we will later define a rule that in order to use exercise equipment, the Energy of the character must be at least ten (10). Therefore it is not possible to pursue this goal if the agent has less than 10 energy.
+
+- For `Is Applicable` set the value to `State Query Compare To Float`
+  - For `Queried State`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
+  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
+  - For `Value To Compare`, set the value to 10
 
 ##### Is In Desired State Query
 
@@ -163,7 +166,56 @@ For the Exercise goal we will determine the goal is in a desired state when the 
   - For `Comparison Operation`, set the value to `Greater Than or Equal To`
   - For `Value To Compare`, set the value to 80
 
+##### Final Step
+
+Set the Goal Name to "Exercise". This will make it easier to find in the list of goals when it is not expanded.
+
 #### The Rest Goal
+
+Add a new Goal to the Behavior in the Goals section. The logic behind determining how much effort is left to accomplish this goal is the distance to the nearest rest location and a set value of energy.
+
+##### Distance
+
+The below configuration will determine the effort left to accomplish the given goal. Effort for the Rest Goal is determined by the distance to an interaction and the difference between the minimum desired energy and current energy.
+
+- For `Distance Calculator` select `Rpai Distance Add All`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - Add a new `Sub Distances`
+  - For the new distance, select `Rpai Distance State`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+  - Add a new `Sub Distances`
+  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
+    - For `RHS`, set the value to 80.
+
+##### Weight
+
+The weight determines how valuable it is to accomplish a goal. It is not tied to the distance but may include attributes used by the distance algorithm. For this tutorial the value of the Rest goal is determined by the gap between energy and the maximum for energy.
+
+- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select `Rpai Weight Distance Float`
+  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
+    - For `RHS`, set the value to 100.
+
+##### Is Applicable
+
+This goal is always applicable, so we will use a configuration that will always evaluate to true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+
+##### Is In Desired State Query
+
+The `Is In Desired State Query` property is used by heuristics to determine if a goal is finished based on the projected permutations of a plan's actions. This configuration must be fuzzy and allow for ranges of values or else it is too precise and unreachable. Simplicity is key.
+
+For the Rest goal we will determine the goal is in a desired state when the `Energy` attribute is greater than or equal to the minimum value defined in the distance calculator: 80.
+
+- For `Is In Desired State Query` set the value to `State Query Compare To Float`
+  - For `Queried State`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
+  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
+  - For `Value To Compare`, set the value to 80
+
+##### Final Step
+
+Change the Goal Name to "Rest". This will make it simpler to find in the editor when scanning goals.
 
 ### Configure Actions
 
