@@ -112,7 +112,7 @@ If you have followed the steps correctly, your setup should look similar to the 
 
 The goals are the abstract concepts of something the AI can accomplish.
 
-For this tutorial we will configure two goals for the AI to choose between. These two goals will be exercise or rest.
+For this tutorial we will configure two goals for the AI to choose between. These two goals will be **Exercise** or **Rest**.
 
 #### The Exercise Goal
 
@@ -220,3 +220,82 @@ Change the Goal Name to "Rest". This will make it simpler to find in the editor 
 ### Configure Actions
 
 The actions are all of the granular *things* an AI can do in the game world.
+
+For this tutorial we will define four actions: **Move To Equipment**, **Move To Rest**, **Idle**, **Jump**
+
+#### Move To Equipment Action
+
+Add a new Action to the Behavior in the Actions array.
+
+##### Weight Algorithm
+
+The weight algorithm determines the amount of effort - or cost - an action will incur. For the move action, the weight will be the distance between the current location and the target location.
+
+- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select `Rpai Distance State`
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+    - For `RHS`, expand details and set `State Key Name` to "NearestExercise" and `Expected Value Type` to "Vector"
+
+##### Apply To State Mutators
+
+The mutators will project future state onto the state during planning. For this action, the fuzzy result would be the character is at the defined location.
+
+Add a mutator to the `Apply To State Mutators` array.
+
+- Set the class to `Rpai State Mutator Copy State`
+  - For `State Property To Mutate`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+  - For `State Property To Copy`, expand details and set `State Key Name` to "NearestExercise" and `Expected Value Type` to "Vector"
+
+##### Is Applicable Query
+
+The is applicable query serves two purposes. These purposes are to determine if an action is possible or relevant. For instance, if the character is already at the desired location, this action is no longer relevant.
+
+##### Action Task
+
+The action task is what will actually execute in the game world when this action is executed after planning. RPAI includes a lot of Action Tasks out of the box. For this tutorial we will use the `Rpai Action Task Move To` action task.
+
+#### Move To Rest Action
+
+Add a new Action to the Behavior in the Actions array.
+
+##### Weight Algorithm
+
+The weight algorithm determines the amount of effort - or cost - an action will incur. For the move action, the weight will be the distance between the current location and the target location.
+
+##### Apply To State Mutators
+
+##### Is Applicable Query
+
+##### Action Task
+
+#### Idle Action
+
+##### Weight Algorithm
+
+##### Apply To State Mutators
+
+##### Is Applicable Query
+
+##### Action Task
+
+#### Jump Action
+
+##### Weight Algorithm
+
+##### Apply To State Mutators
+
+##### Is Applicable Query
+
+##### Action Task
+
+## Create the Game Assets
+
+### Controller
+
+### Character
+
+### Volumes
+
+### Brain Component
+
+
