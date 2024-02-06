@@ -229,6 +229,8 @@ For this tutorial we will define four actions: **Move To Equipment**, **Move To 
 
 #### Move To Equipment Action
 
+The Move To Equipment Action is an example of a specific action. It will use specific state data to execution AI Navigation towards a specific point. It also demonstrates fuzzy mutation on the state for planning.
+
 Add a new Action to the Behavior in the Actions array. Set the new value to `Rpai Composer Action`.
 
 > The Actions array supports any class sub typed from the Core library [`URpaiActionBase`](https://github.com/hollsteinm/ReasonablePlanningAI/blob/main/Source/ReasonablePlanningAI/Public/Core/RpaiActionBase.h) class. Therefore you can incorporate custom C++ or Blueprint Actions if desired.
@@ -284,6 +286,10 @@ Set the `Action Name` to "Walk To Workout" to make it easier to find in the arra
 
 #### Move To Rest Action
 
+The Move To Rest Action is similar to the Move To Equipment Action. The only difference is the state key used. In a larger project it may be more beneficial to create a pre-configured action.
+
+> *NOTE* In Open Source RPAI Composer the only way to create a pre-configured Action - or any type - is by creating a subclass of it in C++ or Blueprints. It is possible to create a data asset in C++. With the Marketplace edition of RPAI one can create pre-configured Data Assets of the various RPAI Composer objects.
+
 Add a new Action to the Behavior in the Actions array. Set the new value to `Rpai Composer Action`.
 
 ##### Weight Algorithm
@@ -335,7 +341,15 @@ Set the `Action Name` to "Walk to Rest"
 
 #### Idle Action
 
+The "Idle Action" will be an action that is always relevant and restores energy. It is less effort to idle in a rest location, but it is always applicable to idle and gain a benefit.
+
+Add a new Action to the Behavior in the Actions array. Set the new value to `Rpai Composer Action`.
+
 ##### Weight Algorithm
+
+The effort to execute this action is dynamic. We will increase effort the further the Pawn is from a rest location, but not so much so that it will always choose to walk to a rest location to idle. We will use a Select to accomplish this.
+
+- Set the `Weight Algorithm` to 
 
 ##### Apply To State Mutators
 
