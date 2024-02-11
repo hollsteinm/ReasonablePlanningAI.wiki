@@ -349,9 +349,36 @@ Add a new Action to the Behavior in the Actions array. Set the new value to `Rpa
 
 The effort to execute this action is dynamic. We will increase effort the further the Pawn is from a rest location, but not so much so that it will always choose to walk to a rest location to idle. We will use a Select to accomplish this.
 
-- Set the `Weight Algorithm` to 
+> NOTE Order matters for the `Selections` array. It will evaluate "top-down". The logic of evaluation is similar to an *else-if* statement. `Default` is selected if none of the State Queries resolve successfully. That means `Default` is treated as the final *else*.
+
+- Set the `Weight Algorithm` to `Rpai Weight Select`
+  - For `Default` set the class value to `Rpai Weight Constant Float`
+    - Set `Constant Weight` to 0.1
+  - Add an element to `Selections`
+    - For `Selection Query` set the class to `Rpai State Query Compare Distance Float`
+      - Set `Comparison Operation` to `Less than or Equal To`
+      - Set `Distance` to `Rpai Distance State`
+        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+        - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+      - Set `RHS` to 300
+   - For `Selection Weight` set the class to `Rpai Weight Constant Float`
+     - Set `Constant Weight` to 0.0
+  - Add an element to `Selections`
+    - For `Selection Query` set the class to `Rpai State Query Compare Distance Float`
+      - Set `Comparison Operation` to `Less than or Equal To`
+      - Set `Distance` to `Rpai Distance State`
+        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+        - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+      - Set `RHS` to 3000
+   - For `Selection Weight` set the class to `Rpai Weight Constant Float`
+     - Set `Constant Weight` to 0.5
 
 ##### Apply To State Mutators
+
+For this tutorial idling is a method of resting. Therefore, it will increase energy.
+
+- Add an element to `Apply to State Mutators`
+  - Set the class to `Rpai State Mutator Add Value`
 
 ##### Is Applicable Query
 
