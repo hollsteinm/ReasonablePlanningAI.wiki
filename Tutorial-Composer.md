@@ -378,11 +378,23 @@ The effort to execute this action is dynamic. We will increase effort the furthe
 For this tutorial idling is a method of resting. Therefore, it will increase energy.
 
 - Add an element to `Apply to State Mutators`
-  - Set the class to `Rpai State Mutator Add Value`
+  - Set the class to `Rpai State Mutator Add Float`
+    - Modify `State Property To Mutate`
+      - Set `State Key Name` to "Energy"
+      - Set `Expected Value Type` to "Float"
+    - Set `Value to Add` to "10"
 
 ##### Is Applicable Query
 
+Idling is always applicable and thus will always return true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+
 ##### Action Task
+
+The Action Task is the code that gets executed during the game when the planned action is to be acted upon. Idling is nothing more than waiting. Therefore we will configure it to use the Wait Action Task.
+
+- Set `Action Task` to `Rpai Action Task Wait`
+  - Set `Wait Time Seconds` to "5"
+  - Set `Random Deviation` to "2"
 
 #### Jump Action
 
