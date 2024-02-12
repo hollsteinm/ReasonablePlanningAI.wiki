@@ -339,6 +339,69 @@ The action task is what will actually execute in the game world when this action
 
 Set the `Action Name` to "Walk to Rest"
 
+#### Exercise Action
+
+The "Exercise Action" will be an action that is sometimes relevant, drains energy, and increases strength.
+
+Add a new Action to the Behavior in the Actions array. Set the new value to `Rpai Composer Action`.
+
+##### Weight Algorithm
+
+The effort to execute this action is also dynamic. We will increase effort the further the Pawn is from an exercise location.
+
+- Set the `Weight Algorithm` to `Rpai Weight Select`
+  - For `Default` set the class value to `Rpai Weight Constant Float`
+    - Set `Constant Weight` to 1.0
+  - Add an element to `Selections`
+    - For `Selection Query` set the class to `Rpai State Query Compare Distance Float`
+      - Set `Comparison Operation` to `Less than or Equal To`
+      - Set `Distance` to `Rpai Distance State`
+        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+        - For `RHS`, expand details and set `State Key Name` to "NearestWorkout" and `Expected Value Type` to "Vector"
+      - Set `RHS` to 300
+   - For `Selection Weight` set the class to `Rpai Weight Constant Float`
+     - Set `Constant Weight` to 0.0
+
+##### Apply To State Mutators
+
+For this tutorial idling is a method of resting. Therefore, it will increase energy.
+
+- Add an element to `Apply to State Mutators`
+  - Set the class to `Rpai State Mutator Subtract Float`
+    - Modify `State Property To Mutate`
+      - Set `State Key Name` to "Energy"
+      - Set `Expected Value Type` to "Float"
+    - Set `Value to Add` to "20"
+- Add an element to `Apply to State Mutators`
+  - Set the class to `Rpai State Mutator Add Float`
+    - Modify `State Property To Mutate`
+      - Set `State Key Name` to "Strength"
+      - Set `Expected Value Type` to "Float"
+    - Set `Value to Add` to "5"
+
+##### Is Applicable Query
+
+Exercise is only applicable if within a workout location.
+
+- For `Is Applicable Query` set the class to `Rpai State Query Compare Distance Float`
+  - Set `Comparison Operation` to `Less than or Equal To`
+  - Set `Distance` to `Rpai Distance State`
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
+    - For `RHS`, expand details and set `State Key Name` to "NearestWorkout" and `Expected Value Type` to "Vector"
+  - Set `RHS` to 300
+
+##### Action Task
+
+The Action Task is the code that gets executed during the game when the planned action is to be acted upon. Exercise could be exciting in a real game - such as playing an animation or interacting with a game object. For the purpose of the tutorial the Pawn will simply wait in the workout location.
+
+- Set `Action Task` to `Rpai Action Task Wait`
+  - Set `Wait Time Seconds` to "10"
+  - Set `Random Deviation` to "0"
+
+##### Final Step
+
+Set the `Action Name` to "Workout". This is the name that will appear in the debugger and editor.
+
 #### Idle Action
 
 The "Idle Action" will be an action that is always relevant and restores energy. It is less effort to idle in a rest location, but it is always applicable to idle and gain a benefit.
@@ -396,15 +459,9 @@ The Action Task is the code that gets executed during the game when the planned 
   - Set `Wait Time Seconds` to "5"
   - Set `Random Deviation` to "2"
 
-#### Jump Action
+##### Final Step
 
-##### Weight Algorithm
-
-##### Apply To State Mutators
-
-##### Is Applicable Query
-
-##### Action Task
+Set the `Action Name` to "Idle". This is the name that will appear in the debugger and editor.
 
 ## Create the Game Assets
 
