@@ -1,4 +1,4 @@
-These are the basic instructions for installing Reasonable Planning AI for your project. There are two ways to install, the Open Source Edition or the Marketplace Edition.
+These are the basic instructions for installing Reasonable Planning AI for your project. There are two ways to install, the Open Source Edition or the Marketplace Edition. If you are unfamiliar with installing and enabling Unreal Engine Plugins, please read the [official documentation](https://docs.unrealengine.com/5.3/en-US/working-with-plugins-in-unreal-engine/).
 
 # Open Source Edition
 
@@ -22,7 +22,7 @@ Back in Windows Explorer or Finder, navigate back to the root of the Game Projec
 
 TODO: Will upload packaged builds of the Open Source Edition to Github for download.
 
-# Marketplace Edition
+# Marketplace Edition [COMING SOON]
 
 [Purchase Reasonable Planning AI on the Unreal Engine Marketplace]()
 
