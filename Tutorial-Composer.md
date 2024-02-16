@@ -38,8 +38,7 @@ classDiagram
    }
    class APainCausingVolume {
       +FVector GetActorLocation()
-      +float EnergyLoss
-      +float StrengthIncrease
+      +float DamagePerSec
    }
 ```
 
