@@ -18,7 +18,7 @@ git clone https://github.com/hollsteinm/ReasonablePlanningAI
 
 Back in Windows Explorer or Finder, navigate back to the root of the Game Project. Right click the `.uproject` file and regenerate source code. Open your project and let it build.
 
-## Blueprint Project
+## Blueprint Project [COMING SOON]
 
 TODO: Will upload packaged builds of the Open Source Edition to Github for download.
 
