@@ -9,7 +9,7 @@ Before starting on the Tutorials, if you haven't - setup Unreal Engine and your 
 1) [Install Unreal Engine](https://www.unrealengine.com/en-US/free-download/game-development-engine)
 2) [Understand the Basics of Unreal Engine](https://docs.unrealengine.com/5.0/en-US/understanding-the-basics-of-unreal-engine/)
 
-# Tutorial Overview
+# Tutorials
 
 There are five tutorials. Four are distinct approaches to using RPAI in your game - it is that flexible! The final approach is a capstone game project.
 
