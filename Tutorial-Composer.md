@@ -465,12 +465,6 @@ Set the `Action Name` to "Idle". This is the name that will appear in the debugg
 
 ## Create the Game Assets
 
-### Controller
-
-### Character
-
-### Volumes
-
-### Brain Component
+Follow the instructions to [Create Tutorial Game Assets](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Create-Tutorial-Game-Assets).
 
 
