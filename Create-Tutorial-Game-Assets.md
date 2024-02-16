@@ -5,7 +5,7 @@ The following game assets will be created to support the new RPAI system created
 - ATutorialAIController
 - ATutorialAICharacter
 - UStrengthRestoreDamageType
-- URestRestoreDamageType
+- UEnergyRestoreDamageType
 
 A detailed explanation of the purpose of each is below:
 
@@ -21,6 +21,6 @@ This is the base character used as an agent within the game world. It will perfo
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the strength attribute of a game character.
 
-## URestRestoreDamageType
+## UEnergyRestoreDamageType
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the rest attribute of a game character.
