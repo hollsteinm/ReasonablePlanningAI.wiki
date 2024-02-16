@@ -2,6 +2,10 @@
 
 Open the unreal engine launcher and create a new C++ Project. You may use any project template type if you are daring. However, we will use the Third Person project template for the tutorial, so select that project type. Once the project is completed, follow the [installing Reasonable Planning AI](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Install) instructions.
 
+# Create the Game Assets
+
+Follow the instructions to [Create Tutorial Game Assets](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Create-Tutorial-Game-Assets).
+
 # Design the AI
 
 Before starting with RPAI it is wise to design the AI first. The reason we design up front is to determine what our state properties ought to be.
@@ -15,11 +19,11 @@ From these two goals we can define a series of actions that can accomplish them 
 title: State Properties
 ---
 classDiagram
-   State --o ADemoWorkoutVolume : `GetActorLocation() -> NearestWorkout`
-   State --o ADemoRestVolume : `GetActorLocation() -> NearestRest`
-   State --o ADemoAICharacter : `Energy -> GetCurrentEnergy()`
-   State --o ADemoAICharacter : `Strength -> GetCurrentStrength()`
-   State --o ADemoAICharacter : `GetActorLocation() -> TargetLocation`
+   State --o APainCausingVolume : `GetActorLocation() -> NearestWorkout`
+   State --o APainCausingVolume : `GetActorLocation() -> NearestRest`
+   State --o ATutorialAICharacter : `Energy -> GetCurrentEnergy()`
+   State --o ATutorialAICharacter : `Strength -> GetCurrentStrength()`
+   State --o ATutorialAICharacter : `GetActorLocation() -> TargetLocation`
    class State {
       +float Energy
       +float Strength
@@ -27,20 +31,15 @@ classDiagram
       +FVector NearestWorkout
       +FVector NearestRest
    }
-   class ADemoAICharacter {
+   class ATutorialAICharacter {
       +FVector GetActorLocation()
       +float GetCurrentEnergy()
       +float GetCurrentStrength()
    }
-   class ADemoWorkoutVolume {
+   class APainCausingVolume {
       +FVector GetActorLocation()
       +float EnergyLoss
       +float StrengthIncrease
-   }
-   class ADemoRestVolume {
-      +FVector GetActorLocation()
-      +float EnergyGain
-      +float StrengthDecrease
    }
 ```
 
@@ -462,9 +461,3 @@ The Action Task is the code that gets executed during the game when the planned 
 ##### Final Step
 
 Set the `Action Name` to "Idle". This is the name that will appear in the debugger and editor.
-
-## Create the Game Assets
-
-Follow the instructions to [Create Tutorial Game Assets](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Create-Tutorial-Game-Assets).
-
-
