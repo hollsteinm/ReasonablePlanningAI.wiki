@@ -1,4 +1,6 @@
-# Create Tutorial Game Assets
+The following section describes the game assets used throughout the tutorial. Further on are instructions on how to setup each of the defined objects in Blueprints. Blueprints is chosen so that these instructions are compatible across all project types.
+
+# Define Tutorial Game Assets
 
 The following game assets will be created to support the new RPAI system created.
 
