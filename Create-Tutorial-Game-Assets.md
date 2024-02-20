@@ -4,25 +4,33 @@ The following section describes the game assets used throughout the tutorial. Fu
 
 The following game assets will be created to support the new RPAI system created.
 
-- ATutorialAIController
-- ATutorialAICharacter
-- UStrengthRestoreDamageType
-- UEnergyRestoreDamageType
+- Tutorial AI Controller
+- Tutorial AI Character
+- Strength Restore Damage Type
+- Energy Restore Damage Type
 
-A detailed explanation of the purpose of each is below:
+All of these resources will be created in Blueprints.
 
-## ATutorialAIController
+## Tutorial AI Controller
 
 This is the primary AI Controller used to control the AI Character.
 
-## ATutorialAICharacter
+## Tutorial AI Character
 
 This is the base character used as an agent within the game world. It will perform actions and interact with the game world. It will have two attributes used within the game: rest and strength.
 
-## UStrengthRestoreDamageType
+In your project, create a new Blueprint class from the base Character class. Name it "TutorialAICharacter".
+
+Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type `float` and named "Strength" and "Energy" respectively.
+
+## Strength Restore Damage Type
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the strength attribute of a game character.
 
-## UEnergyRestoreDamageType
+Select the "Mesh" component. Set the `Anim Class` property to whatever value works for your project. For the purpose of the tutorial we will use Starter Content packages. Use the *ABP_Quinn_PostProcess_C* value. For `Skeletal Mesh Asset` select whatever value works for your project. For the purpose of the tutorial we will use Start Content packages. Use the *SKM_Quinn* option.
+
+Most likely you will set the "Mesh" component Location Z component to *-90* an the Rotation Z component to *-90* to align with the root component properly.
+
+## Energy Restore Damage Type
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the rest attribute of a game character.
