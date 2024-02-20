@@ -27,7 +27,7 @@ Select the `Mesh` component. Set the `Anim Class` property to whatever value wor
 
 For `Skeletal Mesh Asset` select whatever value works for your project. For the purpose of the tutorial we will use Start Content packages. Use the **SKM_Quinn** option.
 
-Most likely you will set the `Mesh` component `Location::Z` component to *-90* an the `Rotation::Z` component to *-90* to align with the root component properly.
+Most likely you will set the `Mesh` component `Location::Z` component to **-90.0** an the `Rotation::Z` component to **-90.0** to align with the root component properly.
 
 ## Strength Restore Damage Type
 
