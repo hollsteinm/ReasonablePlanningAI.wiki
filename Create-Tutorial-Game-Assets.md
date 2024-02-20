@@ -21,7 +21,7 @@ This is the base character used as an agent within the game world. It will perfo
 
 In your project, create a new Blueprint class from the base Character class. Name it "TutorialAICharacter".
 
-Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type `float` and named `Strength` and `Energy` respectively.
+Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type _float _and named `Strength` and `Energy` respectively.
 
 Select the `Mesh` component. Set the `Anim Class` property to whatever value works for your project. For the purpose of the tutorial we will use Starter Content packages. Use the **ABP_Quinn_PostProcess_C** value.
 
