@@ -27,9 +27,9 @@ This is the base character used as an agent within the game world. It will perfo
 
 In your project, create a new Blueprint class from the base Character class. Name it "TutorialAICharacter".
 
-Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type _float_ and named `Strength` and `Energy` respectively.
+Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type _float_ and named `Strength` and `Energy` respectively. Set the default values for each of these new variables to **100.0**.
 
-Select the `Mesh` component. Set the `Anim Class` property to whatever value works for your project. For the purpose of the tutorial we will use Starter Content packages. Use the **ABP_Quinn_PostProcess_C** value.
+Select the `Mesh` component. Set the `Anim Class` property to whatever value works for your project. For the purpose of the tutorial we will use Starter Content packages. Use the **ABP_Quinn** value.
 
 For `Skeletal Mesh Asset` select whatever value works for your project. For the purpose of the tutorial we will use Start Content packages. Use the **SKM_Quinn** option.
 
@@ -61,5 +61,20 @@ Select the **Override** option in the **Functions** section of the **My Blueprin
 
 > TODO: Picture
 
+This will cause the damage type to dictate how the damage is applied to the character. In this instance, the different damage types are applied to the Blueprint variables.
 
+## Level Setup
 
+If you followed along with the tutorials specifically, you ought to have a **ThirdPersonMap** level. Open that level. If using a different project or template, open the world you would like to test the AI within.
+
+### Pain Causing Volume
+
+Add two Pain Causing Volumes within the world. Place them anywhere the AI can navigate and a reasonable distance from each other. Using the values within the tutorial it would be best to set the volumes about 900.0 units apart.
+
+Rename the first pain volume **Energy Restore Volume**. Set the `Damage Type` to **EnergyRestoreDamageType**. Set `Damage Per Sec` to **2.0** and `Entry Pain` to **false** (unchecked).
+
+Rename the first pain volume **Strength Restore Volume**. Set the `Damage Type` to **StrengthRestoreDamageType**. Set `Damage Per Sec` to **2.0** and `Entry Pain` to **false** (unchecked).
+
+### AI Character
+
+Place an instance of the TutorialAICharacter within the level. Ensure the character is at least 900 units away from each of the newly added volumes.
