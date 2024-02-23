@@ -43,7 +43,7 @@ Most likely you will set the `Mesh` component `Location::Z` component to **-90.0
 
 In the details panel, replace the `AI Controller Class` class with **TutorialAIController**
 
-![CreateCharacter_Controller_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b37555f6-6935-4b2e-ad25-828706c61309)
+![TutorialEdits_CharacterRedux](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/60918f18-18c4-4b9e-a1f1-c670e59bf2e5)
 
 ## Strength Restore Damage Type
 
