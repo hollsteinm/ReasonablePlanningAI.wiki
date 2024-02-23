@@ -27,7 +27,11 @@ This is the base character used as an agent within the game world. It will perfo
 
 In your project, create a new Blueprint class from the base Character class. Name it "TutorialAICharacter".
 
+![CreateCharacter_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/6e5f543f-758c-4465-a5b0-60e6b81f6d0c)
+
 Open the new TutorialAICharacter and add two (2) new variables. Each of the variables will be of type _float_ and named `Strength` and `Energy` respectively. Set the default values for each of these new variables to **100.0**.
+
+![CreateCharacter_Variables_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/29ad5cd3-76f3-436a-ad67-04d1f453fdac)
 
 Select the `Mesh` component. Set the `Anim Class` property to whatever value works for your project. For the purpose of the tutorial we will use Starter Content packages. Use the **ABP_Quinn** value.
 
@@ -35,7 +39,11 @@ For `Skeletal Mesh Asset` select whatever value works for your project. For the 
 
 Most likely you will set the `Mesh` component `Location::Z` component to **-90.0** an the `Rotation::Z` component to **-90.0** to align with the root component properly.
 
+![CreateCharacter_Redux_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/f583c966-f6b3-4926-b50a-4e6f67899f75)
+
 In the details panel, replace the `AI Controller Class` class with **TutorialAIController**
+
+![CreateCharacter_Controller_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b37555f6-6935-4b2e-ad25-828706c61309)
 
 ## Strength Restore Damage Type
 
