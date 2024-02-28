@@ -72,6 +72,8 @@ Open the content Browser. Once open, right click the content browser to open the
 
 > *TIP* In the Data Asset picker, you can type in the search bar "RPAI" to find the asset quickly.
 
+Name the new Data Asset **Tutorial Behavior**
+
 ## Setup the Behavior
 
 Configuring the behavior requires setting five properties. These properties are the state type, the reasoner, the planner, the goals, and the actions.
