@@ -82,13 +82,13 @@ Configuring the behavior requires setting five properties. These properties are 
 
 The state type is used as the data bridge between the game world and the AI's reasoner and planner. It is also used as a method of passing information to action tasks for execution.
 
-For the `ConstructedStateType` property, click the dropdown and select `RpaiState_Map`. This type of state is a generic container great for beginners. It allows setting of mapped data for all the properties needed for the AI. It is by far the most flexible type of state, if possibly the least efficient for larger projects.
+For the `ConstructedStateType` property, click the dropdown and select **RpaiState_Map**. This type of state is a generic container great for beginners. It allows setting of mapped data for all the properties needed for the AI. It is by far the most flexible type of state, if possibly the least efficient for larger projects.
 
 ### Configure the Reasoner
 
 The reasoner will select from all of the configured goals and select the most valuable goal to pursue.
 
-For the `Reasoner` property select `Rpai Reasoner Dual Utility`. By default there are two different Reasoners installed in the RPAI plugin. They are `Rpai Reasoner Absolute` and `Rpai Reasoner Dual Utility`. Both are viable options. The difference between each is subtle. The absolute reasoner will *always* select the highest scoring - most valuable - goal. The dual utility reasoner applies some extra logic by grouping by goal category and randomly selected a subset of the highest scoring goals.
+For the `Reasoner` property select **Rpai Reasoner Dual Utility**. By default there are two different Reasoners installed in the RPAI plugin. They are `Rpai Reasoner Absolute` and `Rpai Reasoner Dual Utility`. Both are viable options. The difference between each is subtle. The absolute reasoner will *always* select the highest scoring - most valuable - goal. The dual utility reasoner applies some extra logic by grouping by goal category and randomly selected a subset of the highest scoring goals.
 
 Leave all settings of the reasoner as the default settings.
 
@@ -96,7 +96,7 @@ Leave all settings of the reasoner as the default settings.
 
 Given a goal and a list of the configured actions, the planner will output a set of actions to perform to accomplish the desired goal.
 
-For the `Planner` select `Rpai Planner AStar`. By default there are two different Planners installed in the RPAI plugin. They are `Rpai Planner AStar` and `Rpai Planner HUG`. The former is a traditional Goal Oriented Action Planning type of planner. It will find a path to accomplish the given goal with given actions. The latter is a modified A-Star that uses an embedded reasoner to "short-circuit" a the final plan if enough of a goal divergence occurs.
+For the `Planner` select **Rpai Planner AStar**. By default there are two different Planners installed in the RPAI plugin. They are `Rpai Planner AStar` and `Rpai Planner HUG`. The former is a traditional Goal Oriented Action Planning type of planner. It will find a path to accomplish the given goal with given actions. The latter is a modified A-Star that uses an embedded reasoner to "short-circuit" a the final plan if enough of a goal divergence occurs.
 
 Leave all settings of the planner as the default settings.
 
@@ -126,15 +126,15 @@ The logic behind determining how much effort is left to accomplish this goal is 
 
 The below configuration will determine the effort left to accomplish the given goal. Effort for the Exercise Goal is determined by the distance to an interaction and the difference between the minimum desired strength and current strength.
 
-- For `Distance Calculator` select `Rpai Distance Add All`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+- For `Distance Calculator` select **Rpai Distance Add All**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
   - Add a new `Sub Distances`
-  - For the new distance, select `Rpai Distance State`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "NearestWorkout" and `Expected Value Type` to "Vector"
+  - For the new distance, select **Rpai Distance State**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **NearestWorkout** and `Expected Value Type` to **Vector**
   - Add a new `Sub Distances`
-  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
-    - For `RHS`, set the value to 80.
+  - For the new distance, select **Rpai Distance Float**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **Strength** and `Expected Value Type` to **Float**
+    - For `RHS`, set the value to **80**.
 
 ##### Weight
 
@@ -142,11 +142,11 @@ The weight determines how valuable it is to accomplish a goal. It is not tied to
 
 > **Think About This** We just noted that the further from having high strength acts as a motivator for an AI to pursue a goal. Why is that? We gave the example that death would be imminent if strength hit 0. Perhaps in a more complex configuration the motivation would be less dire - such as feeling more powerful or safe due to self-improvement. It is important to think of the high level abstract reasons a goal exists to remove goal saturation. In a more sophisticated environment, this goal would not be Exercise but rather self improvement. Then our weights, distances, and other attributes would be more complex. However, this would open up dynamism in the actions executed.
 
-- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-  - For `Distance` select `Rpai Weight Distance Float`
-  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
-    - For `RHS`, set the value to 100.
+- For `Weight` select **Rpai Weight Distance**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select **Rpai Weight Distance Float**
+  - For the new distance, select **Rpai Distance Float**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **Strength** and `Expected Value Type` to **Float**
+    - For `RHS`, set the value to **100**.
 
 ##### Is Applicable
 
@@ -154,10 +154,10 @@ The `Is Applicable` property is used to determine the possibility of a Goal. If 
 
 In our game we will later define a rule that in order to use exercise equipment, the Energy of the character must be at least ten (10). Therefore it is not possible to pursue this goal if the agent has less than 10 energy.
 
-- For `Is Applicable` set the value to `State Query Compare To Float`
-  - For `Queried State`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
-  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
-  - For `Value To Compare`, set the value to 10
+- For `Is Applicable` set the value to **State Query Compare To Float**
+  - For `Queried State`, expand details and set `State Key Name` to **Energy** and `Expected Value Type` to **Float**
+  - For `Comparison Operation`, set the value to **Greater Than or Equal To**
+  - For `Value To Compare`, set the value to **10**
 
 ##### Is In Desired State Query
 
@@ -165,14 +165,16 @@ The `Is In Desired State Query` property is used by heuristics to determine if a
 
 For the Exercise goal we will determine the goal is in a desired state when the `Strength` attribute is greater than or equal to the minimum value defined in the distance calculator: 80.
 
-- For `Is In Desired State Query` set the value to `State Query Compare To Float`
-  - For `Queried State`, expand details and set `State Key Name` to "Strength" and `Expected Value Type` to "Float"
-  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
-  - For `Value To Compare`, set the value to 80
+- For `Is In Desired State Query` set the value to **State Query Compare To Float**
+  - For `Queried State`, expand details and set `State Key Name` to **Strength** and `Expected Value Type` to **Float**
+  - For `Comparison Operation`, set the value to **Greater Than or Equal To**
+  - For `Value To Compare`, set the value to **80**
 
 ##### Final Step
 
-Set the Goal Name to "Exercise". This will make it easier to find in the list of goals when it is not expanded.
+Set the `Goal Name` to **Exercise**. This will make it easier to find in the list of goals when it is not expanded.
+
+![ComposerTutorial_GoalExercise](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/20c6cc07-bc46-474d-978f-064ac5a21900)
 
 #### The Rest Goal
 
@@ -182,29 +184,29 @@ Add a new Goal to the Behavior in the Goals section. The logic behind determinin
 
 The below configuration will determine the effort left to accomplish the given goal. Effort for the Rest Goal is determined by the distance to an interaction and the difference between the minimum desired energy and current energy.
 
-- For `Distance Calculator` select `Rpai Distance Add All`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+- For `Distance Calculator` select **Rpai Distance Add All**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
   - Add a new `Sub Distances`
-  - For the new distance, select `Rpai Distance State`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+  - For the new distance, select **Rpai Distance State**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Right Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
   - Add a new `Sub Distances`
-  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
-    - For `RHS`, set the value to 80.
+  - For the new distance, select **Rpai Distance Float**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **Energy** and `Expected Value Type` to **Float**
+    - For `RHS`, set the value to **80**.
 
 ##### Weight
 
 The weight determines how valuable it is to accomplish a goal. It is not tied to the distance but may include attributes used by the distance algorithm. For this tutorial the value of the Rest goal is determined by the gap between energy and the maximum for energy.
 
-- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-  - For `Distance` select `Rpai Weight Distance Float`
-  - For the new distance, select `Rpai Distance Float`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
-    - For `RHS`, set the value to 100.
+- For `Weight` select **Rpai Weight Distance**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select **Rpai Weight Distance Float**
+  - For the new distance, select **Rpai Distance Float**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **Energy **and `Expected Value Type` to **Float**
+    - For `RHS`, set the value to **100**.
 
 ##### Is Applicable
 
-This goal is always applicable, so we will use a configuration that will always evaluate to true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+This goal is always applicable, so we will use a configuration that will always evaluate to true. Set the `Is Applicable Query` dropdown to **Rpai State Query Any**. Leave all properties empty. This configuration results in an _always true_ configuration.
 
 ##### Is In Desired State Query
 
@@ -212,14 +214,16 @@ The `Is In Desired State Query` property is used by heuristics to determine if a
 
 For the Rest goal we will determine the goal is in a desired state when the `Energy` attribute is greater than or equal to the minimum value defined in the distance calculator: 80.
 
-- For `Is In Desired State Query` set the value to `State Query Compare To Float`
-  - For `Queried State`, expand details and set `State Key Name` to "Energy" and `Expected Value Type` to "Float"
-  - For `Comparison Operation`, set the value to `Greater Than or Equal To`
-  - For `Value To Compare`, set the value to 80
+- For `Is In Desired State Query` set the value to **Rpai State Query Compare To Float**
+  - For `Queried State`, expand details and set `State Key Name` to **Energy** and `Expected Value Type` to **Float**
+  - For `Comparison Operation`, set the value to **Greater Than or Equal To**
+  - For `Value To Compare`, set the value to **80**
 
 ##### Final Step
 
-Change the Goal Name to "Rest". This will make it simpler to find in the editor when scanning goals.
+Change the `Goal Name` to **Rest**. This will make it simpler to find in the editor when scanning goals.
+
+![ComposerTutorial_GoalRest](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/0bb66060-0a00-4b6e-b7d9-4a05c76f808e)
 
 ### Configure Actions
 
