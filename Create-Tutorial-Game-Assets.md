@@ -19,6 +19,8 @@ In your project, create a new Blueprint class from the base Character class. Nam
 
 Open your new AIController and add an `RpaiComposerBrain` Component. This will now be the default brain component for your AI controller.
 
+![CreateController_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/75fb6337-c3af-4d4c-b06d-b51b94d2c218)
+
 > Because there is now a Brain Component type on this AI controller, Behavior Trees will no longer work with any AI using this Controller!
 
 ## Tutorial AI Character
@@ -51,6 +53,8 @@ This is used as an "Inverse" damage type for some game logic. This is used to ad
 
 Create a new Blueprint Class with a parent class of `DamageType`. Name it "Strength Restore Damage Type"
 
+![DamageType_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b00b21a0-d94b-4049-96c0-4f400f89bd3d)
+
 ## Energy Restore Damage Type
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the rest attribute of a game character.
@@ -67,7 +71,7 @@ Open the `TutorialAICharacter` Blueprint you created earlier.
 
 Select the **Override** option in the **Functions** section of the **My Blueprint** Panel. Override the **Any Damage** function. This will appear as a new event on the Event Graph. Configure as seen in the picture below:
 
-> TODO: Picture
+![Character_TakeAnyDamage_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/298bfc35-cd84-4d63-b3ac-6bb7f2d50bee)
 
 This will cause the damage type to dictate how the damage is applied to the character. In this instance, the different damage types are applied to the Blueprint variables.
 
@@ -79,10 +83,18 @@ If you followed along with the tutorials specifically, you ought to have a **Thi
 
 Add two Pain Causing Volumes within the world. Place them anywhere the AI can navigate and a reasonable distance from each other. Using the values within the tutorial it would be best to set the volumes about 900.0 units apart.
 
+![World_PainVolumes_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/83ed8794-6b40-4b29-a790-0a255b525831)
+
 Rename the first pain volume **Energy Restore Volume**. Set the `Damage Type` to **EnergyRestoreDamageType**. Set `Damage Per Sec` to **2.0** and `Entry Pain` to **false** (unchecked).
 
+![World_EnergyRestoreVolume_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/907b843d-2096-4b19-9bcf-539e91ddb7dd)
+
 Rename the first pain volume **Strength Restore Volume**. Set the `Damage Type` to **StrengthRestoreDamageType**. Set `Damage Per Sec` to **2.0** and `Entry Pain` to **false** (unchecked).
+
+![World_StrengthRestoreVolume_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/c4829e82-4fd5-4586-82f5-56ff5d410fac)
 
 ### AI Character
 
 Place an instance of the TutorialAICharacter within the level. Ensure the character is at least 900 units away from each of the newly added volumes.
+
+![World_AICharacter_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b22dc39d-3317-4030-ad83-61e1725b47e4)
