@@ -288,7 +288,7 @@ The action task is what will actually execute in the game world when this action
 
 Set the `Action Name` to **Walk To Workout** to make it easier to find in the array of actions. This will also be visible in debug views.
 
-> TODO: Picture
+![ComposerTutorial_ActionWalkToWorkout_Full_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/ce17c75e-6c57-4a6b-94ba-3b4acdca16d2)
 
 #### Move To Rest Action
 
