@@ -302,10 +302,10 @@ Add a new Action to the Behavior in the Actions array. Set the new value to `Rpa
 
 The weight algorithm determines the amount of effort - or cost - an action will incur. For the move action, the weight will be the distance between the current location and the target location.
 
-- For `Weight` select `Rpai Weight Distance`. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
-  - For `Distance` select `Rpai Distance State`
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-    - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+- For `Weight` select **Rpai Weight Distance**. Select the arrow to the left to expand details if necessary, also expand the Rpai details if necessary.
+  - For `Distance` select **Rpai Distance State**
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+    - For `RHS`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
 
 ##### Apply To State Mutators
 
@@ -313,37 +313,39 @@ The mutators will project future state onto the state during planning. For this 
 
 Add a mutator to the `Apply To State Mutators` array.
 
-- Set the class to `Rpai State Mutator Copy State`
-  - For `State Property To Mutate`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-  - For `State Property To Copy`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+- Set the class to **Rpai State Mutator Copy State**
+  - For `State Property To Mutate`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+  - For `State Property To Copy`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
 
 ##### Is Applicable Query
 
 The is applicable query serves two purposes. These purposes are to determine if an action is possible or relevant. For instance, if the character is already at the desired location, this action is no longer relevant.
 
 - Set the class to `Rpai State Query Compare Distance Float`
-  - Set the `Comparison Operation` to "Greater Than or Equal To"
-  - Set the `RHS` value to 100
-  - Set the `Distance` class to `Rpai Distance State`
-    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-    - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
+  - Set the `Comparison Operation` to "Greater Than or Equal To**
+  - Set the `RHS` value to **100**
+  - Set the `Distance` class to **Rpai Distance State**
+    - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+    - For `RHS`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
 
 ##### Action Task
 
 The action task is what will actually execute in the game world when this action is executed after planning. RPAI includes a lot of Action Tasks out of the box. For this tutorial we will use the `Rpai Action Task Move To` action task.
 
 - Set the `Action Task` class to `Rpai Action Task Move To`
-  - Set `Acceptable Radius` as 100
-  - Set `Reach Test Includes Agent Radius` to "false"
-  - Set `Reach Test Includes Goal Radius` to "false"
-  - Set `Allow Partial Path` to "false"
+  - Set `Acceptable Radius` as **100**
+  - Set `Reach Test Includes Agent Radius` to **false**
+  - Set `Reach Test Includes Goal Radius` to **false**
+  - Set `Allow Partial Path` to **false**
   - For `Action Task State Key Value Reference` expand details if necessary.
-    - Set `State Key Name` to "NearestRest"
-    - Set `Expected Value Type` to "Vector"
+    - Set `State Key Name` to **NearestRest**
+    - Set `Expected Value Type` to **Vector**
 
 ##### Final Step
 
-Set the `Action Name` to "Walk to Rest"
+Set the `Action Name` to **Walk to Rest**
+
+![ComposerTutorial_ActionWalkToRest_Full_Edited](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/d79ff544-19ed-4eb7-9eae-d34e18b2980e)
 
 #### Exercise Action
 
