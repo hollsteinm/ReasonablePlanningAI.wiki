@@ -422,51 +422,51 @@ The effort to execute this action is dynamic. We will increase effort the furthe
 
 > NOTE Order matters for the `Selections` array. It will evaluate "top-down". The logic of evaluation is similar to an *else-if* statement. `Default` is selected if none of the State Queries resolve successfully. That means `Default` is treated as the final *else*.
 
-- Set the `Weight Algorithm` to `Rpai Weight Select`
-  - For `Default` set the class value to `Rpai Weight Constant Float`
-    - Set `Constant Weight` to 0.1
+- Set the `Weight Algorithm` to **Rpai Weight Select**
+  - For `Default` set the class value to **Rpai Weight Constant Float**
+    - Set `Constant Weight` to **0.1**
   - Add an element to `Selections`
-    - For `Selection Query` set the class to `Rpai State Query Compare Distance Float`
-      - Set `Comparison Operation` to `Less than or Equal To`
-      - Set `Distance` to `Rpai Distance State`
-        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-        - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
-      - Set `RHS` to 300
-   - For `Selection Weight` set the class to `Rpai Weight Constant Float`
-     - Set `Constant Weight` to 0.0
+    - For `Selection Query` set the class to **Rpai State Query Compare Distance Float**
+      - Set `Comparison Operation` to **Less than or Equal To**
+      - Set `Distance` to **Rpai Distance State**
+        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+        - For `RHS`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
+      - Set `RHS` to **300**
+   - For `Selection Weight` set the class to **Rpai Weight Constant Float**
+     - Set `Constant Weight` to **0.0**
   - Add an element to `Selections`
-    - For `Selection Query` set the class to `Rpai State Query Compare Distance Float`
-      - Set `Comparison Operation` to `Less than or Equal To`
-      - Set `Distance` to `Rpai Distance State`
-        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to "CurrentLocation" and `Expected Value Type` to "Vector"
-        - For `RHS`, expand details and set `State Key Name` to "NearestRest" and `Expected Value Type` to "Vector"
-      - Set `RHS` to 3000
-   - For `Selection Weight` set the class to `Rpai Weight Constant Float`
-     - Set `Constant Weight` to 0.5
+    - For `Selection Query` set the class to **Rpai State Query Compare Distance Float**
+      - Set `Comparison Operation` to **Less than or Equal To**
+      - Set `Distance` to **Rpai Distance State**
+        - For `Left Hand Side State Reference Key`, expand details and set `State Key Name` to **CurrentLocation** and `Expected Value Type` to **Vector**
+        - For `RHS`, expand details and set `State Key Name` to **NearestRest** and `Expected Value Type` to **Vector**
+      - Set `RHS` to **3000**
+   - For `Selection Weight` set the class to **Rpai Weight Constant Float**
+     - Set `Constant Weight` to **0.5**
 
 ##### Apply To State Mutators
 
 For this tutorial idling is a method of resting. Therefore, it will increase energy.
 
 - Add an element to `Apply to State Mutators`
-  - Set the class to `Rpai State Mutator Add Float`
+  - Set the class to **Rpai State Mutator Add Float**
     - Modify `State Property To Mutate`
-      - Set `State Key Name` to "Energy"
-      - Set `Expected Value Type` to "Float"
-    - Set `Value to Add` to "10"
+      - Set `State Key Name` to **Energy**
+      - Set `Expected Value Type` to **Float**
+    - Set `Value to Add` to **10**
 
 ##### Is Applicable Query
 
-Idling is always applicable and thus will always return true. Set the `Is Applicable Query` dropdown to `State Query All`. Leave all properties empty. This configuration results in an "always true" configuration.
+Idling is always applicable and thus will always return true. Set the `Is Applicable Query` dropdown to **Rpai State Query Every**. Leave all properties empty. This configuration results in an "always true" configuration.
 
 ##### Action Task
 
 The Action Task is the code that gets executed during the game when the planned action is to be acted upon. Idling is nothing more than waiting. Therefore we will configure it to use the Wait Action Task.
 
-- Set `Action Task` to `Rpai Action Task Wait`
-  - Set `Wait Time Seconds` to "5"
-  - Set `Random Deviation` to "2"
+- Set `Action Task` to **Rpai Action Task Wait**
+  - Set `Wait Time Seconds` to **5**
+  - Set `Random Deviation` to **2**
 
 ##### Final Step
 
-Set the `Action Name` to "Idle". This is the name that will appear in the debugger and editor.
+Set the `Action Name` to **Idle**. This is the name that will appear in the debugger and editor.
