@@ -470,3 +470,7 @@ The Action Task is the code that gets executed during the game when the planned 
 ##### Final Step
 
 Set the `Action Name` to **Idle**. This is the name that will appear in the debugger and editor.
+
+# Configure the Tutorial AI Controller
+
+Open the Tutorial AI Character Blueprint. Open Details for the `Rpai Brain Component` component. For `Behavior` select **Tutorial Behavior**
