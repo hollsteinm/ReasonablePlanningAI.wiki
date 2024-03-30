@@ -42,6 +42,20 @@ classDiagram
    }
 ```
 
+# Define the State
+
+Create a new Blueprint with a parent class of **RpaiState_Reflection** named **TutorialAIState**. This state is used to create snapshots of the game from the AI character's perspective. It is also used to create mutated snapshots for planning goals. 
+
+The state will implement most of the diagram we designed previously.
+
+Add the following properties to the blueprint as seen below.
+
+![MOVEME_TutorialStateMyBlueprintPanel](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b07492c3-8dcb-42e1-bcf2-5296bff90ef5)
+
+Now update the Blueprint Graph to create snapshots of the game world on demand.
+
+![MOVEME_TutorialStateEventGraph](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/4ceafb1f-002d-4940-8acf-69d69f36ca0a)
+
 # RPAI Composer Behavior
 
 The next step of the project is to create and configure the RPAI Composer Behavior data asset. This asset is the primary method of defining new AI in a data driven manner.
@@ -82,7 +96,7 @@ Configuring the behavior requires setting five properties. These properties are 
 
 The state type is used as the data bridge between the game world and the AI's reasoner and planner. It is also used as a method of passing information to action tasks for execution.
 
-For the `ConstructedStateType` property, click the dropdown and select **RpaiState_Map**. This type of state is a generic container great for beginners. It allows setting of mapped data for all the properties needed for the AI. It is by far the most flexible type of state, if possibly the least efficient for larger projects.
+For the `ConstructedStateType` property, click the dropdown and select **TutorialAIState**.
 
 ### Configure the Reasoner
 
@@ -474,3 +488,7 @@ Set the `Action Name` to **Idle**. This is the name that will appear in the debu
 # Configure the Tutorial AI Controller
 
 Open the Tutorial AI Character Blueprint. Open Details for the `Rpai Brain Component` component. For `Behavior` select **Tutorial Behavior**
+
+# Play!
+
+Now press play and watch your AI decide what to do, execute, and re-plan in a continuous loop! If you want to see all of the internal workings, [learn how to debug Reasonable Planning AI](https://github.com/hollsteinm/ReasonablePlanningAI/wiki/Tools).
