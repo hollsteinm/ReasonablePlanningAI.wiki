@@ -47,6 +47,27 @@ In the details panel, replace the `AI Controller Class` class with **TutorialAIC
 
 ![TutorialEdits_CharacterRedux](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/60918f18-18c4-4b9e-a1f1-c670e59bf2e5)
 
+Now add some functionality related to the Tutorial "Game" logic. Such as environment awareness, strength decay, and resting.
+
+First update the properties that will store the data. Try to match the images below.
+
+![MOVEME_TutorialAICharacterMyBlueprint](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/e60c0807-d5b8-4117-b834-29f12223ec04)
+
+![MOVEME_TutorialAICharacterStrengthVolumeDetails](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b6f83dae-9bd3-4f5c-809e-c3a6625c1344)
+
+![MOVEME_TutorialAICharacterEnergyVolumeDetails](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/44d431c8-0a1f-4c91-a487-f43ad3b92868)
+
+Add the environment awareness to the "Begin Play" event.
+
+> For a full game, it is advised to use a system such as [EQS](https://dev.epicgames.com/documentation/en-us/unreal-engine/environment-query-system-quick-start-in-unreal-engine?application_version=5.3) for environment awareness. The below is just a simple example for Tutorial purposes only.
+
+![MOVEME_TutorialAICharacterBeginPlay](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/928bbed9-49d1-4930-9bd0-7761692e5e2b)
+
+Add the logic to decrease strength as time passes and increase energy a little bit as time passes in the "Tick" event.
+
+![MOVEME_TutorialAICharacterTick](https://github.com/hollsteinm/ReasonablePlanningAI/assets/6885891/b006f8a2-e7dd-4437-9ac1-f88252e99188)
+
+
 ## Strength Restore Damage Type
 
 This is used as an "Inverse" damage type for some game logic. This is used to adapt a Pain Causing Volume to a "Healing" Volume. It is specific to restoring the strength attribute of a game character.
